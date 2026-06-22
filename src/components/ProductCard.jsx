@@ -1,45 +1,33 @@
 function formatDate(value) {
-  return new Date(value).toLocaleString(undefined, {
+  return new Date(value).toLocaleDateString(undefined, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
   });
 }
 
 function formatPrice(value) {
-  return new Intl.NumberFormat(undefined, {
-    style: 'currency',
-    currency: 'USD',
-  }).format(Number(value));
+  return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(Number(value));
 }
 
-export default function ProductCard({ product, index }) {
+export default function ProductCard({ product }) {
   return (
-    <article
-      className="card-surface group animate-fade-in-up p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-zinc-200/60 dark:hover:shadow-black/30"
-      style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
-    >
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <h3 className="text-base font-semibold leading-snug tracking-tight group-hover:text-zinc-700 dark:group-hover:text-zinc-200">
-          {product.name}
-        </h3>
-        <span className="shrink-0 rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-          {product.category}
-        </span>
+    <article className="glass-card flex min-h-64 flex-col p-5 transition-colors duration-200 hover:border-slate-300 dark:hover:border-white/[0.14] sm:p-6">
+      <div className="flex items-start justify-between gap-4">
+        <h3 className="min-w-0 text-base font-semibold leading-6 text-slate-950 dark:text-white">{product.name}</h3>
+        <span className="category-badge shrink-0">{product.category}</span>
       </div>
 
-      <p className="text-2xl font-bold tracking-tight">{formatPrice(product.price)}</p>
+      <p className="mt-6 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">{formatPrice(product.price)}</p>
 
-      <dl className="mt-4 space-y-2 border-t border-zinc-100 pt-4 text-sm dark:border-zinc-800">
-        <div className="flex justify-between gap-4">
-          <dt className="text-zinc-500 dark:text-zinc-400">Created</dt>
-          <dd className="text-right text-zinc-700 dark:text-zinc-300">{formatDate(product.created_at)}</dd>
+      <dl className="mt-auto space-y-3 border-t border-slate-200/80 pt-5 text-sm dark:border-white/[0.07]">
+        <div className="flex items-center justify-between gap-4">
+          <dt className="text-slate-500 dark:text-slate-500">Created</dt>
+          <dd className="text-right font-medium text-slate-700 dark:text-slate-300">{formatDate(product.created_at)}</dd>
         </div>
-        <div className="flex justify-between gap-4">
-          <dt className="text-zinc-500 dark:text-zinc-400">Updated</dt>
-          <dd className="text-right text-zinc-700 dark:text-zinc-300">{formatDate(product.updated_at)}</dd>
+        <div className="flex items-center justify-between gap-4">
+          <dt className="text-slate-500 dark:text-slate-500">Updated</dt>
+          <dd className="text-right font-medium text-slate-700 dark:text-slate-300">{formatDate(product.updated_at)}</dd>
         </div>
       </dl>
     </article>

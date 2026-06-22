@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useTheme } from './hooks/useTheme';
 import { useProducts } from './hooks/useProducts';
+import Sidebar from './components/Sidebar';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import StatsCards from './components/StatsCards';
-import FilterSection from './components/FilterSection';
+import FilterBar from './components/FilterBar';
 import ProductGrid from './components/ProductGrid';
 import LoadMoreButton from './components/LoadMoreButton';
 import ErrorState from './components/ErrorState';
@@ -30,47 +31,48 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
-      <Navbar
-        theme={theme}
-        onToggleTheme={toggleTheme}
+    <div className="min-h-screen relative overflow-x-hidden">
+      <Sidebar
+        onCategorySelect={handleCategoryChange}
+        currentCategory={category}
         mobileOpen={mobileOpen}
-        onMobileToggle={() => setMobileOpen((prev) => !prev)}
+        onClose={() => setMobileOpen(false)}
       />
 
-      <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
-        <Hero />
+      <div className="lg:pl-64">
+        <Navbar onToggleTheme={toggleTheme} theme={theme} onMenuToggle={() => setMobileOpen((s) => !s)} />
 
-        <StatsCards
-          totalLoaded={products.length}
-          currentCategory={category}
-          paginationStatus={paginationStatus}
-        />
+        <main className="mx-auto max-w-7xl px-4 pb-12 pt-24 sm:px-6 sm:pt-28 lg:px-10 lg:pb-16">
+          <Hero />
 
-        <FilterSection
-          category={category}
-          onCategoryChange={handleCategoryChange}
-          onRefresh={loadFirstPage}
-          loading={loading}
-        />
+          <div className="mt-10">
+            <StatsCards totalLoaded={products.length} currentCategory={category} paginationStatus={paginationStatus} />
+          </div>
 
-        {error && !loading ? (
-          <ErrorState message={error} onRetry={loadFirstPage} />
-        ) : (
-          <>
-            <ProductGrid products={products} loading={loading} />
+          <div className="mt-6">
+            <FilterBar category={category} onCategoryChange={handleCategoryChange} onRefresh={loadFirstPage} loading={loading} />
+          </div>
 
-            {!loading && products.length > 0 && (
-              <LoadMoreButton
-                onClick={loadMore}
-                loading={loadingMore}
-                hasMore={Boolean(nextCursor)}
-                totalLoaded={products.length}
-              />
+          <div className="mt-6">
+            {error && !loading ? (
+              <ErrorState message={error} onRetry={loadFirstPage} />
+            ) : (
+              <>
+                <ProductGrid products={products} loading={loading} />
+
+                <div className="mt-10">
+                  <LoadMoreButton
+                    onClick={loadMore}
+                    loading={loadingMore}
+                    hasMore={Boolean(nextCursor)}
+                    totalLoaded={products.length}
+                  />
+                </div>
+              </>
             )}
-          </>
-        )}
-      </main>
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

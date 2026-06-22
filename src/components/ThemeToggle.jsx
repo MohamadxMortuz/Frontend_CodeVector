@@ -5,7 +5,7 @@ export default function ThemeToggle({ theme, onToggle }) {
     <button
       type="button"
       onClick={onToggle}
-      className="inline-flex h-10 items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 text-sm font-medium text-zinc-700 shadow-sm transition hover:scale-[1.02] hover:bg-zinc-50 active:scale-[0.98] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+      className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-600 shadow-sm transition-colors hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300 dark:hover:bg-white/[0.08]"
       aria-label="Toggle theme"
     >
       {isDark ? (
@@ -27,7 +27,7 @@ export default function ThemeToggle({ theme, onToggle }) {
           />
         </svg>
       )}
-      <span className="hidden sm:inline">{isDark ? 'Light' : 'Dark'}</span>
+      <span className="hidden sm:inline">{isDark ? 'Light mode' : 'Dark mode'}</span>
     </button>
   );
 }
