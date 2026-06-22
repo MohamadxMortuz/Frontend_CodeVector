@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply transition-colors duration-200;
+  }
+
+  body {
+    @apply min-h-screen;
+  }
+}
+
+@layer utilities {
+  .card-surface {
+    @apply rounded-2xl border border-zinc-200/80 bg-white shadow-sm
+      dark:border-zinc-800 dark:bg-zinc-900/80;
+  }
+}
